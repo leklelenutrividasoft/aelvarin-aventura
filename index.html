@@ -376,46 +376,50 @@
     position:absolute;inset:0;z-index:80;
     display:none;align-items:center;justify-content:center;
     background:rgba(0,0,0,.78);
-    padding:3.5cqh 3.5cqw;
+    padding:14px;
   }
   #eggPopup.show{display:flex}
   #eggPanel{
     position:relative;
-    display:flex;flex-direction:row;align-items:center;gap:3.5cqw;
-    width:min(90cqw,780px);max-height:92cqh;
+    display:flex;flex-direction:row;align-items:stretch;gap:22px;
+    width:90%;max-width:780px;max-height:94%;overflow:hidden;
     background:linear-gradient(to bottom, rgba(43,28,10,.97), rgba(24,15,4,.98));
     border:2px solid #c9962e;border-radius:14px;
     box-shadow:0 18px 44px rgba(0,0,0,.8), inset 0 0 0 3px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,233,168,.25);
-    padding:3.2cqh 3cqw;
+    padding:20px 22px;
   }
   #eggImgWrap{
-    flex:0 0 auto;
+    flex:0 0 auto;height:270px;align-self:center;
     border:3px solid #ffd968;border-radius:10px;
     box-shadow:0 0 0 2px rgba(0,0,0,.6), 0 0 22px rgba(255,217,104,.35);
     overflow:hidden;line-height:0;background:#f3ecd9;
   }
-  #eggImg{height:min(66cqh,430px);width:auto;display:block}
-  #eggText{flex:1;min-width:0}
+  #eggImg{height:100%;width:auto;display:block}
+  #eggText{
+    flex:1;min-width:0;min-height:0;overflow-y:auto;scrollbar-width:none;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  #eggText::-webkit-scrollbar{display:none}
   #eggTitle{
-    font-size:27px;font-size:clamp(20px,7cqh,32px);font-weight:700;line-height:1.15;
+    font-size:27px;font-weight:700;line-height:1.15;
     color:#f4c542;letter-spacing:.02em;
     text-shadow:-2px -2px 0 #2a1503,2px -2px 0 #2a1503,-2px 2px 0 #2a1503,2px 2px 0 #2a1503,0 4px 12px rgba(0,0,0,.95);
   }
   #eggQuote{
-    margin-top:2.2cqh;
-    font-size:17px;font-size:clamp(14px,4.8cqh,19px);font-style:italic;line-height:1.5;
+    margin-top:12px;
+    font-size:17px;font-style:italic;line-height:1.5;
     color:#f5eeda;text-shadow:0 2px 4px #000;
   }
   #eggQuote::before{content:"\201C"}
   #eggQuote::after{content:"\201D"}
   #eggSign{
-    margin-top:1.8cqh;
-    font-size:16px;font-size:clamp(13px,4.4cqh,18px);font-weight:700;
+    margin-top:10px;
+    font-size:16px;font-weight:700;
     color:#ffe9a8;letter-spacing:.05em;text-shadow:0 2px 4px #000;
   }
-  #btnEggClose{margin-top:3cqh}
+  #btnEggClose{margin-top:16px;align-self:flex-start}
   #eggX{
-    position:absolute;top:1.4cqh;right:1.6cqw;z-index:2;
+    position:absolute;top:10px;right:12px;z-index:2;
     width:40px;height:40px;
     display:flex;align-items:center;justify-content:center;
     font-size:19px;font-weight:700;color:#ffe9a8;
@@ -427,9 +431,7 @@
 
 
 
-
-
-  /* ============ CÔMODO DE TESTE + INVENTÁRIO (v0.12.1) ============ */
+  /* ============ CÔMODO DE TESTE + INVENTÁRIO (v0.13.0) ============ */
   #roomScreen{
     position:absolute;inset:0;z-index:50;display:none;background:#070503;
   }
@@ -534,145 +536,223 @@
     opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
   }
   #roomToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  /* ============ INVENTÁRIO + BAÚ (v0.12.1) ============ */
+  /* ============ INVENTÁRIO + BAÚ (v0.13.0 — TEMA A: PEDRA E DOURADO) ============
+     Redesenho aprovado pelo Leandro (design-inventario/tema-a.png):
+     painel de pedra quase preta com moldura dourada DUPLA, paper-doll
+     à esquerda (personagem no centro, 6 slots ao redor), coluna da
+     direita com cartão de detalhe FECHADO de altura fixa, moedas,
+     mochila 6x2 e a dica no rodapé. Slot vazio = cinzento e apagado
+     (silhueta fantasma); slot equipado = vívido, moldura dourada.
+     ESTRUTURA (lições das auditorias da v0.12.x):
+     - NENHUMA unidade de container (cqh/cqw) nos popups: só %, px e
+       flex — como as telas de slots/criação/ficha, que rodam bem no
+       Safari dele. O cqh explodia no palco girado (arte colapsava,
+       texto gigante, slots se empurrando).
+     - Layout RÍGIDO: cada elemento tem tamanho/lugar fixos; o cartão
+       de detalhe tem altura fixa e o texto fica contido nele —
+       selecionar/equipar/coletar NÃO move nada na tela. */
   #invPopup,#chestPopup{
     position:absolute;inset:0;
     display:none;align-items:center;justify-content:center;
     background:rgba(0,0,0,.78);
-    padding:2.5cqh 2.5cqw;
+    padding:10px;
   }
   #invPopup{z-index:90}
   #chestPopup{z-index:95}
   #invPopup.show,#chestPopup.show{display:flex}
   .invPanel{
     position:relative;
-    width:min(94cqw,860px);max-height:95cqh;overflow:hidden;
+    width:min(96%,880px);height:96%;overflow:hidden;
     display:flex;flex-direction:column;
-    background:linear-gradient(to bottom, rgba(43,28,10,.97), rgba(24,15,4,.98));
-    border:2px solid #c9962e;border-radius:14px;
-    box-shadow:0 18px 44px rgba(0,0,0,.8), inset 0 0 0 3px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,233,168,.25);
-    padding:1.8cqh 2.2cqw 2.2cqh;
+    background:linear-gradient(to bottom, #23212b 0%, #17161d 55%, #100f13 100%);
+    border:3px solid #6e5828;border-radius:14px;
+    box-shadow:0 18px 44px rgba(0,0,0,.85),
+      inset 0 0 0 3px #100f13, inset 0 0 0 5px rgba(212,175,55,.8),
+      inset 0 0 42px rgba(0,0,0,.55);
+    padding:12px 16px;
   }
-  /* v0.12.1: o painel do inventário tem altura definida e a área do
-     equipamento (flexível) absorve qualquer aperto — mochila, detalhe
-     e moedas NUNCA são cortados pela borda, em nenhum tamanho de palco.
-     Antes a área tinha altura fixa (47cqh) somada a itens em px e o
-     total passava da borda em palcos baixos (celular em paisagem). */
-  #invPopup .invPanel{height:94cqh}
+  /* rebites dourados nos cantos da moldura (como no mockup) */
+  .invPanel::before{
+    content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+    background-image:
+      radial-gradient(circle at 13px 13px, #f0cd6e 3px, rgba(240,205,110,0) 4.5px),
+      radial-gradient(circle at calc(100% - 13px) 13px, #f0cd6e 3px, rgba(240,205,110,0) 4.5px),
+      radial-gradient(circle at 13px calc(100% - 13px), #f0cd6e 3px, rgba(240,205,110,0) 4.5px),
+      radial-gradient(circle at calc(100% - 13px) calc(100% - 13px), #f0cd6e 3px, rgba(240,205,110,0) 4.5px);
+  }
+  #invPopup .invPanel{height:96%}
+  .chestPanel{width:88%;max-width:520px;height:auto;max-height:96%}
   .invHead{
-    display:flex;flex-direction:row;align-items:center;justify-content:space-between;
-    margin-bottom:1cqh;flex:0 0 auto;
+    display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;
+    height:36px;margin-bottom:6px;flex:0 0 auto;
   }
   .invTitle{
-    font-size:21px;font-size:clamp(16px,5.2cqh,24px);font-weight:700;
-    color:#f4c542;letter-spacing:.04em;
-    text-shadow:-1px -1px 0 #2a1503,1px -1px 0 #2a1503,-1px 1px 0 #2a1503,1px 1px 0 #2a1503,0 3px 8px rgba(0,0,0,.9);
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:24px;font-weight:700;
+    color:#e8c974;letter-spacing:.05em;line-height:1.1;
+    text-shadow:0 2px 6px rgba(0,0,0,.9);
+    border-bottom:2px solid rgba(110,88,40,.9);
+    padding:0 26px 5px 2px;
   }
   .invX{
-    width:36px;height:36px;flex:0 0 auto;
+    width:34px;height:34px;flex:0 0 auto;
     display:flex;align-items:center;justify-content:center;
-    font-size:16px;font-weight:700;color:#ffe9a8;
-    background:rgba(20,12,4,.85);border:2px solid #c9962e;border-radius:50%;
+    font-size:15px;font-weight:700;color:#e8c974;
+    background:rgba(10,9,12,.85);border:2px solid #d4af37;border-radius:50%;
     cursor:pointer;user-select:none;-webkit-user-select:none;
     text-shadow:0 2px 3px rgba(0,0,0,.9);
   }
   .invX:active{transform:translateY(2px)}
-  /* área do equipamento: arte grande no centro, slots ao redor.
-     flex:1 + min-height:0 = ela encolhe/cresce pra caber no painel. */
-  #invEquipArea{position:relative;flex:1 1 auto;min-height:0}
+  /* corpo: paper-doll à esquerda, coluna de detalhe à direita */
+  .invBody{
+    flex:1 1 auto;min-height:0;
+    display:flex;flex-direction:row;align-items:stretch;
+  }
+  #invDoll{position:relative;flex:0 0 46%;min-width:0}
   #invCharImg{
-    position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
-    height:93%;width:auto;display:block;
-    filter:drop-shadow(0 6px 10px rgba(0,0,0,.65));
+    position:absolute;left:50%;top:50.5%;transform:translate(-50%,-50%);
+    height:53%;width:auto;display:block;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.7));
     pointer-events:none;
   }
   .invSlot{
-    position:absolute;width:64px;
-    display:flex;flex-direction:column;align-items:center;gap:2px;
+    position:absolute;width:68px;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
     cursor:pointer;user-select:none;-webkit-user-select:none;
   }
   .invSlotBox{
-    width:50px;height:50px;
+    width:50px;height:50px;flex:0 0 auto;
     display:flex;align-items:center;justify-content:center;
-    background:rgba(14,8,2,.72);
-    border:2px solid rgba(201,150,46,.75);border-radius:10px;
-    box-shadow:inset 0 0 10px rgba(0,0,0,.65), 0 3px 8px rgba(0,0,0,.5);
+    background:#26232c;
+    border:2px solid #b08d34;border-radius:10px;
+    box-shadow:inset 0 0 0 1px #5a4a22, inset 0 0 10px rgba(0,0,0,.6), 0 3px 8px rgba(0,0,0,.5);
   }
-  .invSlot.filled .invSlotBox{border-color:#ffd968;background:rgba(52,34,8,.85)}
+  .invSlot.filled .invSlotBox{border-color:#d4af37;background:#2b2833}
+  .invSlot.empty .invSlotBox{
+    background:#17161c;border-color:#454350;
+    box-shadow:inset 0 0 10px rgba(0,0,0,.7);
+  }
+  .invSlot.sel .invSlotBox{
+    border-color:#ffe282;
+    box-shadow:0 0 0 2px rgba(255,226,130,.35), inset 0 0 10px rgba(0,0,0,.6), 0 3px 8px rgba(0,0,0,.5);
+  }
   .invSlot:active .invSlotBox{transform:scale(.93)}
   .invSlotIcon{width:38px;height:38px;display:block;image-rendering:pixelated;pointer-events:none}
-  .invSlot.empty .invSlotIcon{filter:grayscale(1);opacity:.28}
+  .invSlot.empty .invSlotIcon{filter:grayscale(1);opacity:.3}
   .invSlotName{
-    font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
-    color:rgba(255,243,214,.92);text-shadow:0 1px 3px #000;text-align:center;line-height:1.15;
-    max-width:64px;
+    font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:#d8cfb8;text-shadow:0 1px 3px #000;text-align:center;line-height:1.15;
+    max-width:68px;white-space:nowrap;
   }
-  .invSlot.empty .invSlotName{color:rgba(245,238,218,.5)}
+  .invSlot.empty .invSlotName{color:#6e6a64}
   #invSlot-capacete{top:0;left:50%;transform:translateX(-50%)}
   #invSlot-botas{bottom:0;left:50%;transform:translateX(-50%)}
-  #invSlot-arma.posL{top:30%;left:3.5%}
-  #invSlot-arma.posR{top:30%;right:3.5%}
-  #invSlot-escudo.posL{top:30%;left:3.5%}
-  #invSlot-escudo.posR{top:30%;right:3.5%}
-  #invSlot-armadura.posL{top:63%;left:3.5%}
-  #invSlot-armadura.posR{top:63%;right:3.5%}
-  #invSlot-acessorio.posL{top:63%;left:3.5%}
-  #invSlot-acessorio.posR{top:63%;right:3.5%}
-  /* linha de detalhe + moedas */
-  #invDetail{
-    min-height:19px;margin-top:.8cqh;text-align:center;flex:0 0 auto;
-    font-size:14.5px;color:#f5eeda;text-shadow:0 1px 3px #000;line-height:1.3;
+  #invSlot-arma.posL{top:15%;left:3%}
+  #invSlot-arma.posR{top:15%;right:3%}
+  #invSlot-escudo.posL{top:15%;left:3%}
+  #invSlot-escudo.posR{top:15%;right:3%}
+  #invSlot-armadura.posL{top:47%;left:3%}
+  #invSlot-armadura.posR{top:47%;right:3%}
+  #invSlot-acessorio.posL{top:47%;left:3%}
+  #invSlot-acessorio.posR{top:47%;right:3%}
+  .invDivider{
+    flex:0 0 auto;width:2px;margin:6px 12px;
+    background:linear-gradient(to bottom, rgba(110,88,40,0), #6e5828 18%, #6e5828 82%, rgba(110,88,40,0));
   }
-  #invDetail b{color:#ffd968}
+  /* coluna da direita: cartão, moedas, mochila, dica */
+  .invRight{
+    flex:1 1 auto;min-width:0;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .invCard{
+    flex:0 0 31%;min-height:96px;max-height:142px;
+    background:#1c1a22;border:2px solid #6e5828;border-radius:10px;
+    box-shadow:inset 0 0 18px rgba(0,0,0,.5);
+    padding:9px 14px;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  #invCardName{
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:19px;font-weight:700;color:#e8c974;line-height:1.15;
+    text-shadow:0 2px 4px rgba(0,0,0,.8);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  #invCardMeta{
+    margin-top:3px;flex:0 0 auto;
+    font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:#968a69;
+  }
+  #invCardDesc{
+    margin-top:6px;
+    font-size:13px;line-height:1.35;color:#d8cfb8;
+    overflow:hidden;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+  }
   #invGold{
-    margin-top:.3cqh;text-align:center;flex:0 0 auto;
-    font-size:14px;font-weight:700;color:#ffd968;letter-spacing:.03em;
+    height:24px;flex:0 0 auto;
+    display:flex;align-items:center;gap:8px;
+    font-size:16px;font-weight:700;color:#e8c974;letter-spacing:.03em;
     text-shadow:0 1px 3px #000;
-    display:flex;align-items:center;justify-content:center;gap:7px;
   }
-  #invGold img{width:19px;height:19px;image-rendering:pixelated}
-  /* mochila: grade de 12 células (6x2) */
+  #invGold img{width:21px;height:21px;image-rendering:pixelated}
   #invPackLabel{
-    margin-top:.9cqh;font-size:10.5px;font-weight:700;letter-spacing:.16em;flex:0 0 auto;
-    text-transform:uppercase;color:rgba(245,238,218,.65);text-shadow:0 1px 2px #000;
+    height:16px;flex:0 0 auto;
+    display:flex;flex-direction:row;align-items:center;gap:10px;
+    font-size:11px;font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;color:#968a69;text-shadow:0 1px 2px #000;
+  }
+  #invPackLabel::after{
+    content:"";flex:1;height:1px;background:#6e5828;opacity:.75;
   }
   #invPack{
-    margin-top:.5cqh;flex:0 0 auto;
-    display:grid;grid-template-columns:repeat(6,1fr);gap:7px;
+    flex:0 0 auto;
+    display:grid;grid-template-columns:repeat(6,1fr);gap:6px;
   }
   .packCell{
     position:relative;height:48px;
     display:flex;align-items:center;justify-content:center;
-    background:rgba(14,8,2,.6);
-    border:1.5px solid rgba(201,150,46,.4);border-radius:9px;
+    background:#16151b;
+    border:1.5px solid #3a3840;border-radius:9px;
     box-shadow:inset 0 0 8px rgba(0,0,0,.55);
     cursor:pointer;user-select:none;-webkit-user-select:none;
   }
+  .packCell.has{background:#26232c;border-color:#78622c}
+  .packCell.sel{border-color:#ffe282;box-shadow:0 0 0 2px rgba(255,226,130,.3), inset 0 0 8px rgba(0,0,0,.55)}
   .packCell:active{transform:scale(.94)}
   .packCell img{width:36px;height:36px;display:block;image-rendering:pixelated;pointer-events:none}
   .packQty{
-    position:absolute;right:4px;bottom:2px;
-    font-size:12px;font-weight:700;color:#ffd968;text-shadow:0 1px 3px #000,0 0 5px #000;
+    position:absolute;right:3px;bottom:2px;
+    font-size:12.5px;font-weight:700;color:#ffe282;
+    background:rgba(0,0,0,.5);padding:0 4px;border-radius:6px;
+    text-shadow:0 1px 2px #000;
   }
-  /* popup do baú: conteúdo coletável. v0.12.1: a lista rola por
-     dentro se o palco for muito baixo — detalhe e botão nunca cortam. */
-  #chestList{display:flex;flex-direction:column;gap:8px;margin-top:.4cqh;overflow-y:auto;min-height:0;scrollbar-width:none}
+  .invHint{
+    margin-top:auto;flex:0 0 auto;
+    font-size:12px;color:#968e78;
+  }
+  /* popup do baú: mesmo painel Tema A, layout próprio com rolagem
+     interna da lista — detalhe de altura fixa e botão nunca cortam */
+  #chestList{
+    display:flex;flex-direction:column;gap:8px;margin-top:2px;
+    overflow-y:auto;min-height:0;flex:1 1 auto;scrollbar-width:none;
+  }
   #chestList::-webkit-scrollbar{display:none}
   .chestRow{
     display:flex;flex-direction:row;align-items:center;gap:12px;
-    background:rgba(14,8,2,.6);border:1.5px solid rgba(201,150,46,.45);
+    background:#26232c;border:1.5px solid #78622c;
     border-radius:10px;padding:7px 14px 7px 9px;
     cursor:pointer;user-select:none;-webkit-user-select:none;
   }
   .chestRow:active{transform:scale(.98)}
   .chestRow img{width:38px;height:38px;image-rendering:pixelated}
-  .chestRowName{flex:1;font-size:15.5px;font-weight:700;color:#fff3d6;text-shadow:0 1px 3px #000}
-  .chestRowQty{font-size:14px;font-weight:700;color:#ffd968;text-shadow:0 1px 3px #000}
+  .chestRowName{flex:1;font-size:15.5px;font-weight:700;color:#e8e2d0;text-shadow:0 1px 3px #000}
+  .chestRowQty{font-size:14px;font-weight:700;color:#ffe282;text-shadow:0 1px 3px #000}
   #chestDetail{
-    min-height:18px;margin-top:1cqh;text-align:center;flex:0 0 auto;
-    font-size:13.5px;color:#f5eeda;text-shadow:0 1px 3px #000;
+    height:22px;line-height:22px;margin-top:8px;text-align:center;flex:0 0 auto;
+    font-size:13.5px;color:#d8cfb8;text-shadow:0 1px 3px #000;
+    overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
   }
-  #btnCollectAll{margin-top:1.4cqh;align-self:center;flex:0 0 auto}
+  #btnCollectAll{margin-top:10px;align-self:center;flex:0 0 auto}
 
   /* v0.9.1: linha discreta de erro (diagnostico no aparelho) */
   #errLine{
@@ -1196,7 +1276,7 @@ window.onerror=function(msg,srcFile,line){
     <div id="titleArt" role="img" aria-label="Arte de O Legado de Aelvarin, A Aventura: mago sombrio, cavaleiro azul e arqueira verde diante de um vale com uma vila"></div>
     <div id="menuShade"></div>
     <div id="btnStart" role="button" aria-label="Iniciar"><span class="word">Iniciar</span></div>
-    <div class="versionTag">Versão 0.12.1</div>
+    <div class="versionTag">Versão 0.13.0</div>
   </main>
 
   <!-- SCREEN 3: SLOTS / JOGOS SALVOS -->
@@ -1316,32 +1396,42 @@ window.onerror=function(msg,srcFile,line){
     </div>
   </div>
 
-  <!-- INVENTÁRIO (v0.12.0): arte no centro, equipamentos ao redor -->
+  <!-- INVENTÁRIO (v0.13.0 — Tema A): paper-doll à esquerda; detalhe, moedas e mochila à direita -->
   <div id="invPopup" aria-hidden="true" role="dialog" aria-label="Inventário">
     <div class="invPanel">
       <div class="invHead">
         <div class="invTitle">Inventário</div>
         <div class="invX" id="invX" role="button" aria-label="Fechar">&#10005;</div>
       </div>
-      <div id="invEquipArea">
-        <img id="invCharImg" alt="Personagem">
-        <div class="invSlot" id="invSlot-capacete" data-slot="capacete"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
-        <div class="invSlot" id="invSlot-arma" data-slot="arma"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
-        <div class="invSlot" id="invSlot-escudo" data-slot="escudo"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
-        <div class="invSlot" id="invSlot-armadura" data-slot="armadura"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
-        <div class="invSlot" id="invSlot-acessorio" data-slot="acessorio"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
-        <div class="invSlot" id="invSlot-botas" data-slot="botas"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
+      <div class="invBody">
+        <div id="invDoll">
+          <img id="invCharImg" alt="Personagem">
+          <div class="invSlot" id="invSlot-capacete" data-slot="capacete"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
+          <div class="invSlot" id="invSlot-arma" data-slot="arma"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
+          <div class="invSlot" id="invSlot-escudo" data-slot="escudo"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
+          <div class="invSlot" id="invSlot-armadura" data-slot="armadura"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
+          <div class="invSlot" id="invSlot-acessorio" data-slot="acessorio"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
+          <div class="invSlot" id="invSlot-botas" data-slot="botas"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
+        </div>
+        <div class="invDivider"></div>
+        <div class="invRight">
+          <div id="invDetail" class="invCard">
+            <div id="invCardName"></div>
+            <div id="invCardMeta"></div>
+            <div id="invCardDesc"></div>
+          </div>
+          <div id="invGold"></div>
+          <div id="invPackLabel">Mochila</div>
+          <div id="invPack"></div>
+          <div class="invHint">Toque num item para ver os detalhes.</div>
+        </div>
       </div>
-      <div id="invDetail"></div>
-      <div id="invGold"></div>
-      <div id="invPackLabel">Mochila</div>
-      <div id="invPack"></div>
     </div>
   </div>
 
   <!-- BAÚ COLETÁVEL (v0.12.0) -->
   <div id="chestPopup" aria-hidden="true" role="dialog" aria-label="Baú">
-    <div class="invPanel" style="width:min(88cqw,520px)">
+    <div class="invPanel chestPanel">
       <div class="invHead">
         <div class="invTitle">Baú</div>
         <div class="invX" id="chestX" role="button" aria-label="Fechar">&#10005;</div>
@@ -2379,7 +2469,17 @@ window.onerror=function(msg,srcFile,line){
      room {chestLooted, chest[]}. Saves antigos são migrados com o
      kit inicial da profissão (aelvEnsureSave, chamada já no
      migrateSave — por isso as funções de default usam só literais:
-     rodam antes deste módulo ser executado). */
+     rodam antes deste módulo ser executado).
+     v0.13.0 (TEMA A — Pedra e Dourado, design aprovado pelo Leandro):
+     o detalhe do item virou um CARTÃO fechado na coluna da direita
+     (nome / categoria · estado / descrição, altura fixa no CSS);
+     tocar num slot ou célula SELECIONA o item e preenche o cartão,
+     e equipar/desequipar continua no mesmo toque, como antes.
+     Correção da auditoria: o renderInv NUNCA ligava a classe 'empty'
+     (a regra do ícone apagado existia no CSS mas não casava com
+     nada) — agora slot vazio recebe 'empty' de verdade e o rótulo
+     do slot é sempre o da CATEGORIA (como no mockup aprovado).
+     A lógica de itens/save/baú é idêntica à da v0.12.0. */
   var ITEM_DEFS={
     'espada-curta':{nome:'Espada Curta', slot:'arma', icon:'espada',
       desc:'Uma espada simples e confiável, companheira de todo guerreiro.'},
@@ -2497,10 +2597,30 @@ window.onerror=function(msg,srcFile,line){
   var invPopupEl=document.getElementById('invPopup');
   var invCharImg=document.getElementById('invCharImg');
   var invDetailEl=document.getElementById('invDetail');
+  var invCardName=document.getElementById('invCardName');
+  var invCardMeta=document.getElementById('invCardMeta');
+  var invCardDesc=document.getElementById('invCardDesc');
   var invGoldEl=document.getElementById('invGold');
   var invPackEl=document.getElementById('invPack');
   var invState={open:false};
-  function setInvDetail(html){ invDetailEl.innerHTML=html; }
+  /* preenche o cartão de detalhe (nome / categoria · estado / descrição) */
+  function setInvCard(nome, meta, desc){
+    invCardName.textContent=nome||'';
+    invCardMeta.textContent=meta||'';
+    invCardDesc.textContent=desc||'';
+  }
+  function slotMeta(slot, estado){
+    return (SLOT_LABEL[slot]||'').toUpperCase()+' \u00B7 '+estado;
+  }
+  /* marca visualmente o slot/célula selecionado (anel claro no CSS) */
+  function invMarkSel(kind, key){
+    var i, els=invPopupEl.querySelectorAll('.sel');
+    for(i=0;i<els.length;i++) els[i].classList.remove('sel');
+    var el=null;
+    if(kind==='slot') el=document.getElementById('invSlot-'+key);
+    else if(kind==='pack') el=invPackEl.querySelector('[data-pack="'+key+'"]');
+    if(el) el.classList.add('sel');
+  }
   function slotSide(slot, prof){
     var ws=WEAPON_SIDE[prof]||'L';
     if(slot==='arma'||slot==='armadura') return ws;
@@ -2525,18 +2645,18 @@ window.onerror=function(msg,srcFile,line){
       if(def){
         box.classList.add('filled');
         iconEl.src=itemIconSrc(def.icon);
-        nameEl.textContent=def.nome;
       } else {
+        box.classList.add('empty');
         iconEl.src=itemIconSrc(SLOT_GHOST[slot]);
-        nameEl.textContent=SLOT_LABEL[slot];
       }
+      nameEl.textContent=SLOT_LABEL[slot];
     }
     invGoldEl.innerHTML='<img src="'+itemIconSrc('moeda')+'" alt=""> Moedas: '+s.inv.gold;
     var html='', j, e;
     for(j=0;j<PACK_CELLS;j++){
       e=s.inv.backpack[j];
       if(e && itemDef(e.id)){
-        html+='<div class="packCell" data-pack="'+j+'"><img src="'
+        html+='<div class="packCell has" data-pack="'+j+'"><img src="'
           +itemIconSrc(itemDef(e.id).icon)+'" alt="">'
           +(e.qty>1?'<span class="packQty">&times;'+e.qty+'</span>':'')
           +'</div>';
@@ -2550,7 +2670,7 @@ window.onerror=function(msg,srcFile,line){
     var s=curSave(); if(!s) return;
     invState.open=true;
     renderInv();
-    setInvDetail('Toque em um item para ver os detalhes.');
+    setInvCard('Detalhes do item', '', 'Toque num item para ver os detalhes.');
     invPopupEl.classList.add('show');
     invPopupEl.setAttribute('aria-hidden','false');
     if(room.open) roomSetPaused(true);
@@ -2566,7 +2686,8 @@ window.onerror=function(msg,srcFile,line){
     var s=curSave(); if(!s) return;
     var id=s.inv.equipped[slot];
     if(!id){
-      setInvDetail('<b>'+SLOT_LABEL[slot]+'</b> — nenhum item equipado.');
+      invMarkSel('slot', slot);
+      setInvCard(SLOT_LABEL[slot], 'Espaço vazio', 'Nenhum item equipado.');
       return;
     }
     var def=itemDef(id);
@@ -2575,9 +2696,12 @@ window.onerror=function(msg,srcFile,line){
       packAdd(s.inv, id, 1);
       persistSaves();
       renderInv();
-      setInvDetail('<b>'+def.nome+'</b> foi para a mochila.');
+      invMarkSel('slot', slot);
+      setInvCard(def.nome, slotMeta(slot, 'Na mochila'), def.desc);
     } else {
-      setInvDetail('<b>'+def.nome+'</b> — '+def.desc+'<br>A mochila está cheia.');
+      invMarkSel('slot', slot);
+      setInvCard(def.nome, slotMeta(slot, 'Equipado'),
+                 def.desc+' A mochila está cheia.');
     }
   }
   function invTapPack(idx){
@@ -2585,13 +2709,16 @@ window.onerror=function(msg,srcFile,line){
     var e=s.inv.backpack[idx]; if(!e) return;
     var def=itemDef(e.id); if(!def) return;
     if(def.slot==='consumivel' || def.slot==='tesouro'){
-      setInvDetail('<b>'+def.nome+'</b> — '+def.desc);
+      invMarkSel('pack', idx);
+      setInvCard(def.nome, def.slot==='tesouro'?'Tesouro':'Consumível', def.desc);
       return;
     }
     var slot=def.slot;
     var cur=s.inv.equipped[slot];
     if(cur && !packHasRoomFor(s.inv, cur, idx)){
-      setInvDetail('A mochila está cheia para trocar de equipamento.');
+      invMarkSel('pack', idx);
+      setInvCard(def.nome, slotMeta(slot, 'Na mochila'),
+                 'A mochila está cheia para trocar de equipamento.');
       return;
     }
     e.qty-=1;
@@ -2600,7 +2727,8 @@ window.onerror=function(msg,srcFile,line){
     s.inv.equipped[slot]=e.id;
     persistSaves();
     renderInv();
-    setInvDetail('<b>'+def.nome+'</b> equipado. '+def.desc);
+    invMarkSel('slot', slot);
+    setInvCard(def.nome, slotMeta(slot, 'Equipado'), def.desc);
   }
   invPopupEl.addEventListener('click', function(e){
     if(e.target===invPopupEl){ closeInv(); return; }
@@ -2729,7 +2857,11 @@ window.onerror=function(msg,srcFile,line){
       },
       tapSlot:function(slot){ invTapSlot(slot); },
       tapPack:function(i){ invTapPack(i); },
-      detail:function(){ return invDetailEl.textContent; },
+      detail:function(){
+        var parts=[invCardName.textContent, invCardMeta.textContent,
+                   invCardDesc.textContent];
+        return parts.filter(function(x){ return !!x; }).join(' \u2014 ');
+      },
       chestDetail:function(){ return chestDetailEl.textContent; },
       toast:function(){
         var el=document.getElementById('roomToast');
