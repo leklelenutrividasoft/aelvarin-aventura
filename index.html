@@ -428,7 +428,8 @@
 
 
 
-  /* ============ CÔMODO DE TESTE (v0.11.1) ============ */
+
+  /* ============ CÔMODO DE TESTE + INVENTÁRIO (v0.12.0) ============ */
   #roomScreen{
     position:absolute;inset:0;z-index:50;display:none;background:#070503;
   }
@@ -468,8 +469,20 @@
   .hudFill{height:100%;width:100%}
   .hudFill.vida{background:linear-gradient(to right,#6fb53a,#a5d66d)}
   .hudFill.energia{background:linear-gradient(to right,#3f8fd2,#79c2f2)}
-  #btnRoomExit{
+  #roomTopRight{
     position:absolute;top:2.2cqh;right:2.2cqw;z-index:7;
+    display:flex;flex-direction:row;align-items:center;gap:9px;
+  }
+  #btnInv{
+    width:42px;height:42px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(16,10,4,.55);border:1.5px solid rgba(255,217,104,.5);
+    box-shadow:0 4px 12px rgba(0,0,0,.4);
+    cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;
+  }
+  #btnInv:active{background:rgba(84,56,16,.62);transform:scale(.94)}
+  #btnInvImg{width:27px;height:27px;display:block;image-rendering:pixelated;pointer-events:none}
+  #btnRoomExit{
     min-height:38px;padding:8px 16px;
     display:flex;align-items:center;justify-content:center;
     font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
@@ -510,6 +523,147 @@
   }
   .roomBtn:active{background:rgba(84,56,16,.62);transform:scale(.95)}
   .summaryBtns{flex-wrap:wrap}
+  /* ---------- aviso curto no cômodo (ex.: baú vazio) ---------- */
+  #roomToast{
+    position:absolute;left:50%;bottom:16cqh;z-index:8;
+    transform:translateX(-50%) translateY(8px);
+    background:rgba(16,10,4,.82);border:1.5px solid rgba(255,217,104,.55);
+    border-radius:999px;padding:8px 20px;
+    font-size:14.5px;font-weight:700;color:#fff3d6;letter-spacing:.02em;
+    text-shadow:0 1px 3px #000;white-space:nowrap;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  }
+  #roomToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* ============ INVENTÁRIO + BAÚ (v0.12.0) ============ */
+  #invPopup,#chestPopup{
+    position:absolute;inset:0;
+    display:none;align-items:center;justify-content:center;
+    background:rgba(0,0,0,.78);
+    padding:2.5cqh 2.5cqw;
+  }
+  #invPopup{z-index:90}
+  #chestPopup{z-index:95}
+  #invPopup.show,#chestPopup.show{display:flex}
+  .invPanel{
+    position:relative;
+    width:min(94cqw,860px);max-height:95cqh;overflow:hidden;
+    display:flex;flex-direction:column;
+    background:linear-gradient(to bottom, rgba(43,28,10,.97), rgba(24,15,4,.98));
+    border:2px solid #c9962e;border-radius:14px;
+    box-shadow:0 18px 44px rgba(0,0,0,.8), inset 0 0 0 3px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,233,168,.25);
+    padding:1.8cqh 2.2cqw 2cqh;
+  }
+  .invHead{
+    display:flex;flex-direction:row;align-items:center;justify-content:space-between;
+    margin-bottom:1.2cqh;
+  }
+  .invTitle{
+    font-size:21px;font-size:clamp(16px,5.2cqh,24px);font-weight:700;
+    color:#f4c542;letter-spacing:.04em;
+    text-shadow:-1px -1px 0 #2a1503,1px -1px 0 #2a1503,-1px 1px 0 #2a1503,1px 1px 0 #2a1503,0 3px 8px rgba(0,0,0,.9);
+  }
+  .invX{
+    width:36px;height:36px;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:700;color:#ffe9a8;
+    background:rgba(20,12,4,.85);border:2px solid #c9962e;border-radius:50%;
+    cursor:pointer;user-select:none;-webkit-user-select:none;
+    text-shadow:0 2px 3px rgba(0,0,0,.9);
+  }
+  .invX:active{transform:translateY(2px)}
+  /* área do equipamento: arte grande no centro, slots ao redor */
+  #invEquipArea{position:relative;height:47cqh;min-height:200px}
+  #invCharImg{
+    position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+    height:93%;width:auto;display:block;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.65));
+    pointer-events:none;
+  }
+  .invSlot{
+    position:absolute;width:64px;
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    cursor:pointer;user-select:none;-webkit-user-select:none;
+  }
+  .invSlotBox{
+    width:52px;height:52px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(14,8,2,.72);
+    border:2px solid rgba(201,150,46,.75);border-radius:10px;
+    box-shadow:inset 0 0 10px rgba(0,0,0,.65), 0 3px 8px rgba(0,0,0,.5);
+  }
+  .invSlot.filled .invSlotBox{border-color:#ffd968;background:rgba(52,34,8,.85)}
+  .invSlot:active .invSlotBox{transform:scale(.93)}
+  .invSlotIcon{width:40px;height:40px;display:block;image-rendering:pixelated;pointer-events:none}
+  .invSlot.empty .invSlotIcon{filter:grayscale(1);opacity:.28}
+  .invSlotName{
+    font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    color:rgba(255,243,214,.92);text-shadow:0 1px 3px #000;text-align:center;line-height:1.15;
+    max-width:70px;
+  }
+  .invSlot.empty .invSlotName{color:rgba(245,238,218,.5)}
+  #invSlot-capacete{top:0;left:50%;transform:translateX(-50%)}
+  #invSlot-botas{bottom:0;left:50%;transform:translateX(-50%)}
+  #invSlot-arma.posL{top:30%;left:2%}
+  #invSlot-arma.posR{top:30%;right:2%}
+  #invSlot-escudo.posL{top:30%;left:2%}
+  #invSlot-escudo.posR{top:30%;right:2%}
+  #invSlot-armadura.posL{top:63%;left:2%}
+  #invSlot-armadura.posR{top:63%;right:2%}
+  #invSlot-acessorio.posL{top:63%;left:2%}
+  #invSlot-acessorio.posR{top:63%;right:2%}
+  /* linha de detalhe + moedas */
+  #invDetail{
+    min-height:20px;margin-top:1cqh;text-align:center;
+    font-size:14.5px;color:#f5eeda;text-shadow:0 1px 3px #000;line-height:1.3;
+  }
+  #invDetail b{color:#ffd968}
+  #invGold{
+    margin-top:.4cqh;text-align:center;
+    font-size:14px;font-weight:700;color:#ffd968;letter-spacing:.03em;
+    text-shadow:0 1px 3px #000;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+  }
+  #invGold img{width:19px;height:19px;image-rendering:pixelated}
+  /* mochila: grade de 12 células (6x2) */
+  #invPackLabel{
+    margin-top:1.1cqh;font-size:10.5px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:rgba(245,238,218,.65);text-shadow:0 1px 2px #000;
+  }
+  #invPack{
+    margin-top:.6cqh;
+    display:grid;grid-template-columns:repeat(6,1fr);gap:7px;
+  }
+  .packCell{
+    position:relative;height:52px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(14,8,2,.6);
+    border:1.5px solid rgba(201,150,46,.4);border-radius:9px;
+    box-shadow:inset 0 0 8px rgba(0,0,0,.55);
+    cursor:pointer;user-select:none;-webkit-user-select:none;
+  }
+  .packCell:active{transform:scale(.94)}
+  .packCell img{width:38px;height:38px;display:block;image-rendering:pixelated;pointer-events:none}
+  .packQty{
+    position:absolute;right:4px;bottom:2px;
+    font-size:12px;font-weight:700;color:#ffd968;text-shadow:0 1px 3px #000,0 0 5px #000;
+  }
+  /* popup do baú: conteúdo coletável */
+  #chestList{display:flex;flex-direction:column;gap:8px;margin-top:.4cqh}
+  .chestRow{
+    display:flex;flex-direction:row;align-items:center;gap:12px;
+    background:rgba(14,8,2,.6);border:1.5px solid rgba(201,150,46,.45);
+    border-radius:10px;padding:7px 14px 7px 9px;
+    cursor:pointer;user-select:none;-webkit-user-select:none;
+  }
+  .chestRow:active{transform:scale(.98)}
+  .chestRow img{width:38px;height:38px;image-rendering:pixelated}
+  .chestRowName{flex:1;font-size:15.5px;font-weight:700;color:#fff3d6;text-shadow:0 1px 3px #000}
+  .chestRowQty{font-size:14px;font-weight:700;color:#ffd968;text-shadow:0 1px 3px #000}
+  #chestDetail{
+    min-height:18px;margin-top:1cqh;text-align:center;
+    font-size:13.5px;color:#f5eeda;text-shadow:0 1px 3px #000;
+  }
+  #btnCollectAll{margin-top:1.4cqh;align-self:center}
 
   /* v0.9.1: linha discreta de erro (diagnostico no aparelho) */
   #errLine{
@@ -1004,6 +1158,20 @@ window.onerror=function(msg,srcFile,line){
   <img id="tile-cabinet" src="data:image/webp;base64,UklGRl4AAABXRUJQVlA4TFEAAAAvD8AFACegpm0DNsUiVxePKmrbiE1R6bj3PkVtpMCx/56ABuY/krkdABTn/6CQkSTmFE7hFZ7g/bV6AYjoP9G0TaPmdoe2SUSnl8Ux699/VAAA" alt="">
   <img id="tile-door" src="data:image/webp;base64,UklGRooAAABXRUJQVlA4TH4AAAAvD8AHAD+goI0kNXZggPENvKJGktTckgQ8vi8paNuGTbX7D8fmP6RGFvH+ER+1xz8h2ns64KBtJElaCh+CWgabJnDqnI7J8QexP4KI/k/A/3YOPS6A1kqSltpgbdzzfVSSNBZAu/fTSpKv1gZrP8Ae7nlHkrQu4ziOH7k8HAI=" alt="">
   <img id="tile-doorO" src="data:image/webp;base64,UklGRngAAABXRUJQVlA4TGsAAAAvD8AHAD+gJAAaNioBh2KvypS0kQQH+aIXLToxp6ZtAzbWdVWF0vkPMQGxJxsOcvV/14Kq2FYiKlCBClR4AVwjaAL7fwFuBSL6TzRt06i53TGPweneABGlINjgx3VPfq9/v1XVDBG5CVtsMQA=" alt="">
+  <img id="item-espada" src="data:image/webp;base64,UklGRnwAAABXRUJQVlA4TG8AAAAvF8AFEDegqI0UaFVc8MQAKvBvAVeK2jZiYwVRAPffk0wE42dnEkREAaSe/wDQ6vNBkeNs1fPAKJKtRh8HmTs4oLCAACxk/x5y2L1H9H8CYB2TGe/+L9QWbSBEaUJ6AMYiGCs9Y+wErlVuIoSM9gIA" alt="">
+  <img id="item-escudo" src="data:image/webp;base64,UklGRpAAAABXRUJQVlA4TIMAAAAvF8AFEDegppEU6FR8QIc3/BeIUdNICnRS3o4aR8hEHJm0bbL32FUt07T5DwA9vSsypvqfu4OjRpIcqXvNfwyCVSMYJYLdPQoHwPPnMJ5BRP8nQCY+q3vX+ShrV8LAYJr3R8PrP81h3h9EyZOBoQNcFqWcAK04iFKHtSGhDS5KqzaVAQA=" alt="">
+  <img id="item-armadura" src="data:image/webp;base64,UklGRooAAABXRUJQVlA4TH0AAAAvF8AFEDdAJEAa5Ickm0k1bSOxyWNx38bfKohX07YRVACdev+hOP7Qbpr/AJDifTJFvt9pLDCIZKvNJwp4g4JmgH8TB0jJxL+H3gRE9H8C7NEoaS+q40g7gEO6JmacOQUz64AD12IuW9m2g0P4gVLGaGU6WNa7xjjSbth5IQA=" alt="">
+  <img id="item-roupa" src="data:image/webp;base64,UklGRpAAAABXRUJQVlA4TIMAAAAvF8AFEC9AkG0zj03g/n7nIAswmcUE+sKIOT+lbSMxB8s/qvvP+Wj+A8Dm7ZSS7ycwiCTJyT0K/gkGkoHfwgCFgbT+xVwgKIjo/wTIp7mUYuVykCzFWHGRHBx4xUkicqzARdJYADj5qKqIVheTtYRYgdjlLU/gsXrjuO3j2HxUzGT8EAA=" alt="">
+  <img id="item-manto" src="data:image/webp;base64,UklGRn4AAABXRUJQVlA4THEAAAAvF8AFEDdANGCxqoo8626XKGYkCc7NbxROg9VYhWwkwbkFeBEW4TBu/gNAj8VnTTbP2RfYBACbJnHQ0b/EQuEfKCj4F8MkIKL/EwBdtxAuzJANMiPYBnnkWOeI2UiJ4whOHGu5UzKiDALA86frtmzUGgA=" alt="">
+  <img id="item-cajado" src="data:image/webp;base64,UklGRoYAAABXRUJQVlA4THoAAAAvF8AFEDegKJKk5pKG/AyAfxkoJBPB+FULqzPr30AmNY2kQFd9QIV/NWhA0PwHANXZW+ryQqLz/8Amku02TwyyehlBBBApSL0jfxB/3u9cR/RfYdo2jJ3OUyA0INrEOF8ybKuZzFY/MZSmvLE870GIiTEXAvoO0j9BFw==" alt="">
+  <img id="item-arco" src="data:image/webp;base64,UklGRpYAAABXRUJQVlA4TIoAAAAvF8AFEDdgJgAZwSRSVA22XUtEqIFx07+JPl4mggxEIxg/rqklWRTd/AfA35ORhLtr2QFHARg5Sq4QHdcEUBVwAmj502b8i2CChYj+TwD+faajoPFSWkHjIgdKOkrjcgoMBbYfDG11WJepLc7rMqEQh7a4BAcY+P0C5EjpBKuLEpWCTsIIGpeEywI=" alt="">
+  <img id="item-aljava" src="data:image/webp;base64,UklGRqIAAABXRUJQVlA4TJUAAAAvF8AFEE+gqJEkZf27WweMrz0QoxaSJGghFu4EDviPjmEFLlETAAlDABIQ2XQkMILnvOY/ADDKtI0ZMOw/rZ5dWZN0A9MAANLAfA1e2AX2glV/AWlr1EXikt2LfxDR/wkArhdAoDYVCNaxThYYdiaJcdfp5nRO5zRUpdUd2tSD0OYeOFHLQKeYeiFAoJsQQp5gv6qzBAA=" alt="">
+  <img id="item-elmo" src="data:image/webp;base64,UklGRpoAAABXRUJQVlA4TI4AAAAvF8AFED9AqIEhwv0pYPrnUkdBABCIBbmhmeG2cUraSIKDixYt+k7TzX8IwKu9EzOUQFvY/4FVJMlO7jm4F4Bf6hxQZ4CwhQF4DhAQ/f/kJCCi/xNAj7K19oBtF73ds9pF9WbDxUbtxuqON0RU7KkhYj3wT5Ro0UcMwAZYM2CTi8iciYjQ7pjRyfvYnvlF" alt="">
+  <img id="item-botas" src="data:image/webp;base64,UklGRngAAABXRUJQVlA4TGsAAAAvF8AFEC+gqG0jNtVXSYybato2gnNFUAzvdvMpDUCAjVlRksx/AKDr/yHDm9GBVSTJqYL/KCAVBWRhBYSefy+MAiL6LyRIsLqEvFNdlkXuviuxlMJ33xUFuP33Z1pvH90AK+CKD8fYA29EAAA=" alt="">
+  <img id="item-pocao" src="data:image/webp;base64,UklGRpwAAABXRUJQVlA4TI8AAAAvF8AFEDegkG0E6DQ+lPljHQdBAEkKc2yy4gRLzaKQbQToAA7m9Ue7zH8IqNkVfk+g2QSOGklypG4G4/9r/6ul0LcAzgCwxZ/D+EEQ0f8JoL7HyQO80UrrAg0ETqk3AJ3SABA48b5EBAl1SRwyr4L9/rrJXLDNbebXnKFpjjmhI5NS0zzPmtJ6ng1nSGumagA=" alt="">
+  <img id="item-pao" src="data:image/webp;base64,UklGRnIAAABXRUJQVlA4TGYAAAAvF8AFEB8gECBTPhzYIiAh3JGhbgsJyJQBdojmPwDmXwZsItt2cj9RBlauCNCDnyeB4AEdv6b66VZEBRH9nwD8dJwAMKsFDmkATmkGcinFcV+W0FIhhJ7y3vdUjLGnJF2ZmXX38Do=" alt="">
+  <img id="item-moeda" src="data:image/webp;base64,UklGRqYAAABXRUJQVlA4TJoAAAAvF8AFEC9AFmAanMe+AogpRW3bQP2XQhlcYzjsZAGmyQGMoDOCKJr/AND+126iKA8OYluNHXAQcPChNcBLDRQMdPMvhqSbgoj+TwD9rwjvxEx5dXsBrtzG63UBXDZnC2g7Hi9Mh3ND5ES0EY4sOLRlVdVp5VlVvkHV/AIduE5UOC8SSCxGwCyg1A4AcGkkBrjygsRMmbYiTD8F" alt="">
+  <img id="item-mochila" src="data:image/webp;base64,UklGRp4AAABXRUJQVlA4TJIAAAAvF8AFEDegkI0kaD+LXZXzlzkgIgHSINUFHLCp2rZtGB/gyWNJ/r8xyDD/AaDj0/5vlXmSBVax7UZJULAbqAOmy38hSIgCZuLfQ15ZDUT0fwLojwNk10c4uRVFfkI1owFNTBS2YVBdhho6CpuI6iHSgCjFGFvRrOyN08xeoirRrOzC5FKMUcAgcHZ9BQP5ATK4CA==" alt="">
 </div>
 
 <div id="stage">
@@ -1019,7 +1187,7 @@ window.onerror=function(msg,srcFile,line){
     <div id="titleArt" role="img" aria-label="Arte de O Legado de Aelvarin, A Aventura: mago sombrio, cavaleiro azul e arqueira verde diante de um vale com uma vila"></div>
     <div id="menuShade"></div>
     <div id="btnStart" role="button" aria-label="Iniciar"><span class="word">Iniciar</span></div>
-    <div class="versionTag">Versão 0.11.1</div>
+    <div class="versionTag">Versão 0.12.0</div>
   </main>
 
   <!-- SCREEN 3: SLOTS / JOGOS SALVOS -->
@@ -1094,6 +1262,7 @@ window.onerror=function(msg,srcFile,line){
         <div class="summaryBtns">
           <button class="btn" id="btnSummarySlots" type="button">&larr;&nbsp; Voltar</button>
           <button class="btn primary" id="btnSummaryHome" type="button">Início</button>
+          <button class="btn" id="btnOpenInv" type="button">Inventário</button>
           <button class="btn primary" id="btnEnterRoom" type="button">Entrar no cômodo de teste</button>
         </div>
       </div>
@@ -1113,7 +1282,11 @@ window.onerror=function(msg,srcFile,line){
         <div class="hudBarRow"><span class="hudBarLabel">Energia</span><div class="hudBar"><div class="hudFill energia"></div></div></div>
       </div>
     </div>
-    <div id="btnRoomExit" role="button" aria-label="Sair do cômodo de teste">Sair</div>
+    <div id="roomTopRight">
+      <div id="btnInv" role="button" aria-label="Inventário"><img id="btnInvImg" alt=""></div>
+      <div id="btnRoomExit" role="button" aria-label="Sair do cômodo de teste">Sair</div>
+    </div>
+    <div id="roomToast" aria-hidden="true"></div>
     <div id="stickBase"><div id="stickKnob"></div></div>
     <div id="roomBtns">
       <div class="roomBtn" id="btnUsar" role="button" aria-label="Usar">Usar</div>
@@ -1131,6 +1304,42 @@ window.onerror=function(msg,srcFile,line){
         <button class="btn" id="btnEggClose" type="button">Fechar</button>
       </div>
       <div id="eggX" role="button" aria-label="Fechar">&#10005;</div>
+    </div>
+  </div>
+
+  <!-- INVENTÁRIO (v0.12.0): arte no centro, equipamentos ao redor -->
+  <div id="invPopup" aria-hidden="true" role="dialog" aria-label="Inventário">
+    <div class="invPanel">
+      <div class="invHead">
+        <div class="invTitle">Inventário</div>
+        <div class="invX" id="invX" role="button" aria-label="Fechar">&#10005;</div>
+      </div>
+      <div id="invEquipArea">
+        <img id="invCharImg" alt="Personagem">
+        <div class="invSlot" id="invSlot-capacete" data-slot="capacete"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
+        <div class="invSlot" id="invSlot-arma" data-slot="arma"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
+        <div class="invSlot" id="invSlot-escudo" data-slot="escudo"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
+        <div class="invSlot" id="invSlot-armadura" data-slot="armadura"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
+        <div class="invSlot" id="invSlot-acessorio" data-slot="acessorio"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
+        <div class="invSlot" id="invSlot-botas" data-slot="botas"><div class="invSlotBox"><img class="invSlotIcon" alt=""></div><div class="invSlotName"></div></div>
+      </div>
+      <div id="invDetail"></div>
+      <div id="invGold"></div>
+      <div id="invPackLabel">Mochila</div>
+      <div id="invPack"></div>
+    </div>
+  </div>
+
+  <!-- BAÚ COLETÁVEL (v0.12.0) -->
+  <div id="chestPopup" aria-hidden="true" role="dialog" aria-label="Baú">
+    <div class="invPanel" style="width:min(88cqw,520px)">
+      <div class="invHead">
+        <div class="invTitle">Baú</div>
+        <div class="invX" id="chestX" role="button" aria-label="Fechar">&#10005;</div>
+      </div>
+      <div id="chestList"></div>
+      <div id="chestDetail"></div>
+      <button class="btn primary" id="btnCollectAll" type="button">Coletar tudo</button>
     </div>
   </div>
 
@@ -1295,15 +1504,17 @@ window.onerror=function(msg,srcFile,line){
      galeria do mesmo sexo+profissão — a tela de slots nunca quebra. */
   function migrateSave(s){
     if(!s || typeof s!=='object') return null;
-    if(s.charId && CHARS[s.charId]) return s;
+    if(s.charId && CHARS[s.charId]){ aelvEnsureSave(s); return s; }
     if(s.profissao && PROF_LABEL[s.profissao]){
       var sexo=(s.sexo==='F')?'F':'M';
-      return {
+      var ns={
         nome:s.nome||PROF_LABEL[s.profissao],
         charId:PROF_REP[sexo+':'+s.profissao],
         sexo:sexo, profissao:s.profissao,
         data:s.data||''
       };
+      aelvEnsureSave(ns);
+      return ns;
     }
     return null;
   }
@@ -1540,6 +1751,7 @@ window.onerror=function(msg,srcFile,line){
       nome:nome, charId:draft.charId, sexo:draft.sexo, profissao:draft.profissao,
       data:new Date().toLocaleDateString('pt-BR')
     };
+    aelvEnsureSave(saves[currentSlot]);
     persistSaves();
     openSummary(currentSlot);
   });
@@ -1666,7 +1878,7 @@ window.onerror=function(msg,srcFile,line){
   });
 
 
-  /* ================= CÔMODO DE TESTE (v0.11.1) =================
+  /* ================= CÔMODO DE TESTE (v0.12.0) =================
      Correções do Leandro sobre a v0.11.0 (DIRECAO.md):
      1) UM botão de ação só: USAR — a interação universal (abrir baús
         e portas, investigar, ativar). O ATACAR saiu por completo: o
@@ -1680,7 +1892,10 @@ window.onerror=function(msg,srcFile,line){
         soleira na base — nunca um objeto sobre o chão.
      O resto é a v0.11.0: canvas de baixa resolução (grade 16px, 11
      linhas), personagem 1x1,5 tile na régua da v3, analógico
-     fantasma, HUD (retrato + nome + Vida/Energia), Sair. */
+     fantasma, HUD (retrato + nome + Vida/Energia), Sair.
+     v0.12.0: o baú tem CONTEÚDO coletável (módulo do inventário,
+     aelvChestUse) e fica aberto/saqueado no save; a HUD ganha o
+     botão da mochila (inventário); o cômodo PAUSA com popup aberto. */
   var roomCanvas=document.getElementById('roomCanvas');
   var roomCtx=null;
   try{ roomCtx=roomCanvas.getContext('2d'); }catch(e){ roomCtx=null; }
@@ -1695,7 +1910,7 @@ window.onerror=function(msg,srcFile,line){
     charId:null, prof:'guerreiro',
     x:0, y:0, facing:'front', walking:false, frame:0, frameT:0,
     stickId:null, baseX:0, baseY:0, dx:0, dy:0,
-    chestOpen:false, doorOpen:false,
+    chestOpen:false, doorOpen:false, paused:false,
     W:320, H:ROWS*TILE, cols:20, imgs:{}
   };
   function roomImg(key, src){
@@ -1767,6 +1982,7 @@ window.onerror=function(msg,srcFile,line){
     return set[room.facing+'-'+fr];
   }
   function roomStep(dt){
+    if(room.paused){ room.walking=false; return; }
     room.now+=dt*1000;
     var mag=Math.sqrt(room.dx*room.dx+room.dy*room.dy);
     var moving=false;
@@ -1800,7 +2016,8 @@ window.onerror=function(msg,srcFile,line){
     if(vy && !hits(room.x, room.y+vy)) room.y+=vy;
   }
   /* USAR: a interação universal — o que estiver à frente do
-     personagem responde: o baú abre/fecha, a porta abre/fecha */
+     personagem responde: o baú (conteúdo coletável, módulo do
+     inventário) e a porta abre/fecha */
   function roomUse(){
     var L=roomLayout();
     var dx=L.chest.cx-room.x, dy=(L.chest.base+4)-room.y;
@@ -1808,12 +2025,29 @@ window.onerror=function(msg,srcFile,line){
       var need;
       if(Math.abs(dx)>Math.abs(dy)) need=(dx>0)?'right':'left';
       else need=(dy>0)?'front':'back';
-      if(room.facing===need){ room.chestOpen=!room.chestOpen; return; }
+      if(room.facing===need){ aelvChestUse(); return; }
     }
     var ddx=L.door.cx-room.x, ddy=L.door.frontY-room.y;
     if(Math.abs(ddx)<=14&&ddy>=-2&&ddy<=22&&room.facing==='front'){
       room.doorOpen=!room.doorOpen;
     }
+  }
+  /* aviso curto central (ex.: "O baú está vazio.") */
+  var roomToastEl=document.getElementById('roomToast');
+  var roomToastTimer=null;
+  function aelvRoomToast(msg){
+    if(!roomToastEl) return;
+    roomToastEl.textContent=msg;
+    roomToastEl.classList.add('show');
+    if(roomToastTimer) clearTimeout(roomToastTimer);
+    roomToastTimer=setTimeout(function(){
+      roomToastEl.classList.remove('show');
+    }, 1700);
+  }
+  /* pausa do cômodo enquanto um popup (inventário/baú) está aberto */
+  function roomSetPaused(b){
+    room.paused=!!b;
+    if(b) endStick();
   }
   /* ---------- desenho (grade de tiles, pixel art nativa) ---------- */
   function floorVariant(tx, ty){
@@ -1951,8 +2185,10 @@ window.onerror=function(msg,srcFile,line){
     room.prof=c.profissao||s.profissao;
     hudPortrait.src=c.img;
     hudNameEl.textContent=s.nome;
-    room.chestOpen=false;
+    aelvEnsureSave(s);
+    room.chestOpen=!!(s.room&&s.room.chestLooted);
     room.doorOpen=false;
+    room.paused=false;
     room.facing='front'; room.walking=false; room.frame=0; room.frameT=0;
     endStick();
     resizeRoom();
@@ -1967,6 +2203,8 @@ window.onerror=function(msg,srcFile,line){
     drawRoom();
   }
   function exitRoom(){
+    if(typeof aelvClosePopups==='function') aelvClosePopups();
+    room.paused=false;
     room.open=false;
     if(room.raf){ cancelAnimationFrame(room.raf); room.raf=0; }
     endStick();
@@ -2066,6 +2304,9 @@ window.onerror=function(msg,srcFile,line){
     });
   }
   bindRoomBtn('btnUsar', roomUse);
+  bindRoomBtn('btnInv', function(){
+    if(typeof aelvOpenInv==='function') aelvOpenInv();
+  });
 
   /* exposto para testes automatizados do cômodo */
   if(typeof window!=='undefined'){
@@ -2076,6 +2317,8 @@ window.onerror=function(msg,srcFile,line){
           x:Math.round(room.x*10)/10, y:Math.round(room.y*10)/10,
           facing:room.facing, walking:room.walking,
           chestOpen:room.chestOpen, doorOpen:room.doorOpen,
+          paused:room.paused,
+          chestLooted:!!(saves[currentSlot]&&saves[currentSlot].room&&saves[currentSlot].room.chestLooted),
           charId:room.charId, W:room.W, H:room.H,
           cols:room.cols
         };
@@ -2107,6 +2350,386 @@ window.onerror=function(msg,srcFile,line){
                 solids:L.solids.length};
       },
       stagePoint:function(cx, cy){ return stagePoint(cx, cy); }
+    };
+  }
+
+  /* ================= INVENTÁRIO + BAÚ (v0.12.0) =================
+     Pedidos do Leandro (2026-12-25, de madrugada):
+     1) INVENTÁRIO: um popup com a imagem GRANDE do personagem no
+        CENTRO e os equipamentos que ele usa AO REDOR (capacete,
+        armadura, arma na mão certa da arte, escudo no outro lado,
+        botas, acessório) + a mochila embaixo e as moedas. Abre pelo
+        botão da mochila na HUD do cômodo e pela ficha. Tocar num
+        item mostra nome + descrição; equipamento da mochila equipa
+        (ou troca), equipamento vestido desequipa pra mochila.
+     2) BAÚ COLETÁVEL: o baú do cômodo tem conteúdo de verdade —
+        USAR na frente dele abre o popup do baú; coletar manda os
+        itens pra mochila e as moedas pras Moedas; o baú esvaziado
+        fica aberto e saqueado NO SAVE.
+     O save de cada slot ganha: inv {equipped, backpack, gold} e
+     room {chestLooted, chest[]}. Saves antigos são migrados com o
+     kit inicial da profissão (aelvEnsureSave, chamada já no
+     migrateSave — por isso as funções de default usam só literais:
+     rodam antes deste módulo ser executado). */
+  var ITEM_DEFS={
+    'espada-curta':{nome:'Espada Curta', slot:'arma', icon:'espada',
+      desc:'Uma espada simples e confiável, companheira de todo guerreiro.'},
+    'escudo-madeira':{nome:'Escudo de Madeira', slot:'escudo', icon:'escudo',
+      desc:'Madeira reforçada com aro de ferro. Aguenta o primeiro golpe.'},
+    'armadura-couro':{nome:'Armadura de Couro', slot:'armadura', icon:'armadura',
+      desc:'Couro curtido com tachas de latão. Leve e resistente.'},
+    'botas-couro':{nome:'Botas de Couro', slot:'botas', icon:'botas',
+      desc:'Botas firmes para estradas longas e chão de pedra.'},
+    'cajado-aprendiz':{nome:'Cajado do Aprendiz', slot:'arma', icon:'cajado',
+      desc:'Cajado de carvalho com um cristal violeta que pulsa com magia.'},
+    'manto-aprendiz':{nome:'Manto do Aprendiz', slot:'armadura', icon:'manto',
+      desc:'Manto roxo de tecido grosso, com fecho de prata.'},
+    'arco-curto':{nome:'Arco Curto', slot:'arma', icon:'arco',
+      desc:'Arco leve de teixo: rápido de armar e certeiro de perto.'},
+    'roupa-couro':{nome:'Roupa de Couro', slot:'armadura', icon:'roupa',
+      desc:'Túnica de couro e tecido verde, feita para se mover em silêncio.'},
+    'aljava-simples':{nome:'Aljava Simples', slot:'acessorio', icon:'aljava',
+      desc:'Aljava de couro: as flechas ficam sempre à mão.'},
+    'elmo-couro':{nome:'Elmo de Couro', slot:'capacete', icon:'elmo',
+      desc:'Elmo de couro reforçado. Estava escondido no baú do cômodo.'},
+    'pocao-vida':{nome:'Poção de Vida', slot:'consumivel', icon:'pocao',
+      desc:'Um frasco vermelho e borbulhante. O uso vem com o sistema de batalha.'},
+    'pao':{nome:'Pão', slot:'consumivel', icon:'pao',
+      desc:'Pão fresco de taberna. Mata a fome na estrada.'},
+    'moedas':{nome:'Moedas de ouro', slot:'tesouro', icon:'moeda',
+      desc:'Moedas de ouro cunhadas no reino.'}
+  };
+  var SLOT_LABEL={capacete:'Capacete', armadura:'Armadura', arma:'Arma',
+                  escudo:'Escudo', botas:'Botas', acessorio:'Acessório'};
+  /* silhueta do slot vazio = o ícone da categoria, apagado (CSS) */
+  var SLOT_GHOST={capacete:'elmo', armadura:'armadura', arma:'espada',
+                  escudo:'escudo', botas:'botas', acessorio:'aljava'};
+  /* lado (de quem vê) da mão que segura a arma na arte da galeria:
+     mago e guerreiro = direita do personagem (esquerda da tela);
+     arqueiro = esquerda do personagem (direita da tela) */
+  var WEAPON_SIDE={mago:'L', guerreiro:'L', arqueiro:'R'};
+  var SLOT_IDS=['capacete','armadura','arma','escudo','botas','acessorio'];
+  var PACK_CELLS=12;
+
+  function chestContents(){
+    return [{id:'pocao-vida', qty:2}, {id:'moedas', qty:30},
+            {id:'elmo-couro', qty:1}];
+  }
+  function invDefaultsFor(prof){
+    var eq={};
+    if(prof==='mago'){
+      eq.arma='cajado-aprendiz'; eq.armadura='manto-aprendiz';
+      eq.botas='botas-couro';
+    } else if(prof==='arqueiro'){
+      eq.arma='arco-curto'; eq.armadura='roupa-couro';
+      eq.acessorio='aljava-simples'; eq.botas='botas-couro';
+    } else {
+      eq.arma='espada-curta'; eq.escudo='escudo-madeira';
+      eq.armadura='armadura-couro'; eq.botas='botas-couro';
+    }
+    return {equipped:eq,
+            backpack:[{id:'pocao-vida', qty:2}, {id:'pao', qty:1}],
+            gold:25};
+  }
+  /* completa o save com inventário/estado do cômodo (migração dos
+     saves pré-0.12.0 e rede de segurança em todo uso do save) */
+  function aelvEnsureSave(s){
+    if(!s || typeof s!=='object') return;
+    var prof=s.profissao||'guerreiro';
+    if(!s.inv || typeof s.inv!=='object'){
+      s.inv=invDefaultsFor(prof);
+    } else {
+      var d=invDefaultsFor(prof);
+      if(!s.inv.equipped || typeof s.inv.equipped!=='object') s.inv.equipped=d.equipped;
+      if(!s.inv.backpack || typeof s.inv.backpack.length!=='number') s.inv.backpack=d.backpack;
+      if(typeof s.inv.gold!=='number') s.inv.gold=25;
+    }
+    if(!s.room || typeof s.room!=='object'){
+      s.room={chestLooted:false, chest:chestContents()};
+    } else {
+      if(typeof s.room.chestLooted!=='boolean') s.room.chestLooted=false;
+      if(!s.room.chest || typeof s.room.chest.length!=='number'){
+        s.room.chest=s.room.chestLooted?[]:chestContents();
+      }
+    }
+  }
+
+  function itemDef(id){ return ITEM_DEFS[id]||null; }
+  function itemIconSrc(key){
+    var el=document.getElementById('item-'+key);
+    return el ? (el.getAttribute('src')||'') : '';
+  }
+  function curSave(){
+    var s=saves[currentSlot];
+    if(s) aelvEnsureSave(s);
+    return s||null;
+  }
+  /* ---------- mochila: pilhas e espaço ---------- */
+  function packHasRoomFor(inv, id, removedIdx){
+    var i, len=inv.backpack.length;
+    for(i=0;i<len;i++) if(inv.backpack[i].id===id) return true;
+    if(typeof removedIdx==='number' && removedIdx>=0){
+      var e=inv.backpack[removedIdx];
+      if(e && e.qty<=1) len-=1;
+    }
+    return len<PACK_CELLS;
+  }
+  function packAdd(inv, id, qty){
+    var i;
+    for(i=0;i<inv.backpack.length;i++){
+      if(inv.backpack[i].id===id){ inv.backpack[i].qty+=qty; return true; }
+    }
+    if(inv.backpack.length>=PACK_CELLS) return false;
+    inv.backpack.push({id:id, qty:qty});
+    return true;
+  }
+
+  /* ---------- INVENTÁRIO ---------- */
+  var invPopupEl=document.getElementById('invPopup');
+  var invCharImg=document.getElementById('invCharImg');
+  var invDetailEl=document.getElementById('invDetail');
+  var invGoldEl=document.getElementById('invGold');
+  var invPackEl=document.getElementById('invPack');
+  var invState={open:false};
+  function setInvDetail(html){ invDetailEl.innerHTML=html; }
+  function slotSide(slot, prof){
+    var ws=WEAPON_SIDE[prof]||'L';
+    if(slot==='arma'||slot==='armadura') return ws;
+    if(slot==='escudo'||slot==='acessorio') return (ws==='L')?'R':'L';
+    return '';
+  }
+  function renderInv(){
+    var s=curSave(); if(!s) return;
+    var c=CHARS[s.charId]||CHARS.p01;
+    invCharImg.src=c.img;
+    var i, slot, box, itemId, def, iconEl, nameEl, side;
+    for(i=0;i<SLOT_IDS.length;i++){
+      slot=SLOT_IDS[i];
+      box=document.getElementById('invSlot-'+slot);
+      if(!box) continue;
+      side=slotSide(slot, s.profissao);
+      box.className='invSlot'+(side?(' pos'+side):'');
+      itemId=s.inv.equipped[slot];
+      def=itemId?itemDef(itemId):null;
+      iconEl=box.querySelector('.invSlotIcon');
+      nameEl=box.querySelector('.invSlotName');
+      if(def){
+        box.classList.add('filled');
+        iconEl.src=itemIconSrc(def.icon);
+        nameEl.textContent=def.nome;
+      } else {
+        iconEl.src=itemIconSrc(SLOT_GHOST[slot]);
+        nameEl.textContent=SLOT_LABEL[slot];
+      }
+    }
+    invGoldEl.innerHTML='<img src="'+itemIconSrc('moeda')+'" alt=""> Moedas: '+s.inv.gold;
+    var html='', j, e;
+    for(j=0;j<PACK_CELLS;j++){
+      e=s.inv.backpack[j];
+      if(e && itemDef(e.id)){
+        html+='<div class="packCell" data-pack="'+j+'"><img src="'
+          +itemIconSrc(itemDef(e.id).icon)+'" alt="">'
+          +(e.qty>1?'<span class="packQty">&times;'+e.qty+'</span>':'')
+          +'</div>';
+      } else {
+        html+='<div class="packCell"></div>';
+      }
+    }
+    invPackEl.innerHTML=html;
+  }
+  function aelvOpenInv(){
+    var s=curSave(); if(!s) return;
+    invState.open=true;
+    renderInv();
+    setInvDetail('Toque em um item para ver os detalhes.');
+    invPopupEl.classList.add('show');
+    invPopupEl.setAttribute('aria-hidden','false');
+    if(room.open) roomSetPaused(true);
+  }
+  function closeInv(){
+    if(!invState.open) return;
+    invState.open=false;
+    invPopupEl.classList.remove('show');
+    invPopupEl.setAttribute('aria-hidden','true');
+    if(room.open && !chestState.open) roomSetPaused(false);
+  }
+  function invTapSlot(slot){
+    var s=curSave(); if(!s) return;
+    var id=s.inv.equipped[slot];
+    if(!id){
+      setInvDetail('<b>'+SLOT_LABEL[slot]+'</b> — nenhum item equipado.');
+      return;
+    }
+    var def=itemDef(id);
+    if(packHasRoomFor(s.inv, id)){
+      delete s.inv.equipped[slot];
+      packAdd(s.inv, id, 1);
+      persistSaves();
+      renderInv();
+      setInvDetail('<b>'+def.nome+'</b> foi para a mochila.');
+    } else {
+      setInvDetail('<b>'+def.nome+'</b> — '+def.desc+'<br>A mochila está cheia.');
+    }
+  }
+  function invTapPack(idx){
+    var s=curSave(); if(!s) return;
+    var e=s.inv.backpack[idx]; if(!e) return;
+    var def=itemDef(e.id); if(!def) return;
+    if(def.slot==='consumivel' || def.slot==='tesouro'){
+      setInvDetail('<b>'+def.nome+'</b> — '+def.desc);
+      return;
+    }
+    var slot=def.slot;
+    var cur=s.inv.equipped[slot];
+    if(cur && !packHasRoomFor(s.inv, cur, idx)){
+      setInvDetail('A mochila está cheia para trocar de equipamento.');
+      return;
+    }
+    e.qty-=1;
+    if(e.qty<=0) s.inv.backpack.splice(idx, 1);
+    if(cur) packAdd(s.inv, cur, 1);
+    s.inv.equipped[slot]=e.id;
+    persistSaves();
+    renderInv();
+    setInvDetail('<b>'+def.nome+'</b> equipado. '+def.desc);
+  }
+  invPopupEl.addEventListener('click', function(e){
+    if(e.target===invPopupEl){ closeInv(); return; }
+    var t=e.target;
+    if(!t || !t.closest) return;
+    var slotEl=t.closest('.invSlot');
+    if(slotEl){ invTapSlot(slotEl.getAttribute('data-slot')); return; }
+    var cell=t.closest('[data-pack]');
+    if(cell){ invTapPack(parseInt(cell.getAttribute('data-pack'), 10)); }
+  });
+  document.getElementById('invX').addEventListener('click', function(){ closeInv(); });
+  document.getElementById('btnOpenInv').addEventListener('click', function(){ aelvOpenInv(); });
+  var btnInvImgEl=document.getElementById('btnInvImg');
+  if(btnInvImgEl) btnInvImgEl.src=itemIconSrc('mochila');
+
+  /* ---------- BAÚ COLETÁVEL ---------- */
+  var chestPopupEl=document.getElementById('chestPopup');
+  var chestListEl=document.getElementById('chestList');
+  var chestDetailEl=document.getElementById('chestDetail');
+  var chestState={open:false};
+  /* USAR de frente pro baú (chamado pelo cômodo): com conteúdo,
+     abre o baú e o popup; vazio, só o aviso */
+  function aelvChestUse(){
+    var s=curSave(); if(!s) return;
+    room.chestOpen=true;
+    if(s.room.chest && s.room.chest.length) openChestPopup();
+    else aelvRoomToast('O baú está vazio.');
+  }
+  function openChestPopup(){
+    chestState.open=true;
+    renderChest();
+    chestDetailEl.textContent='Toque em um item para coletar.';
+    chestPopupEl.classList.add('show');
+    chestPopupEl.setAttribute('aria-hidden','false');
+    roomSetPaused(true);
+  }
+  function closeChestPopup(){
+    if(!chestState.open) return;
+    chestState.open=false;
+    chestPopupEl.classList.remove('show');
+    chestPopupEl.setAttribute('aria-hidden','true');
+    if(room.open && !invState.open) roomSetPaused(false);
+  }
+  function renderChest(){
+    var s=curSave(); if(!s) return;
+    var html='', i, e, def;
+    for(i=0;i<s.room.chest.length;i++){
+      e=s.room.chest[i];
+      def=itemDef(e.id);
+      if(!def) continue;
+      html+='<div class="chestRow" data-chest="'+i+'"><img src="'
+        +itemIconSrc(def.icon)+'" alt=""><span class="chestRowName">'
+        +def.nome+'</span><span class="chestRowQty">&times;'+e.qty+'</span></div>';
+    }
+    chestListEl.innerHTML=html;
+  }
+  function collectChestIdx(i, silent){
+    var s=curSave(); if(!s) return false;
+    var e=s.room.chest[i]; if(!e) return false;
+    if(e.id==='moedas'){
+      s.inv.gold+=e.qty;
+      s.room.chest.splice(i, 1);
+    } else {
+      if(!packHasRoomFor(s.inv, e.id)){
+        if(!silent) chestDetailEl.textContent='A mochila está cheia.';
+        return false;
+      }
+      packAdd(s.inv, e.id, e.qty);
+      s.room.chest.splice(i, 1);
+    }
+    if(!s.room.chest.length) s.room.chestLooted=true;
+    persistSaves();
+    return true;
+  }
+  function afterCollect(){
+    var s=curSave();
+    if(s && !s.room.chest.length){ closeChestPopup(); return; }
+    renderChest();
+  }
+  function collectAllChest(){
+    var s=curSave(); if(!s) return;
+    var guard=0;
+    while(s.room.chest.length && guard<12){
+      guard++;
+      if(!collectChestIdx(0, true)){
+        chestDetailEl.textContent='A mochila está cheia.';
+        renderChest();
+        return;
+      }
+    }
+    afterCollect();
+  }
+  chestPopupEl.addEventListener('click', function(e){
+    if(e.target===chestPopupEl){ closeChestPopup(); return; }
+    var t=e.target;
+    if(!t || !t.closest) return;
+    var row=t.closest('[data-chest]');
+    if(row){
+      if(collectChestIdx(parseInt(row.getAttribute('data-chest'), 10), false)){
+        afterCollect();
+      }
+    }
+  });
+  document.getElementById('chestX').addEventListener('click', function(){ closeChestPopup(); });
+  document.getElementById('btnCollectAll').addEventListener('click', function(){ collectAllChest(); });
+
+  /* fecha os dois popups (usado ao sair do cômodo) */
+  function aelvClosePopups(){
+    closeInv();
+    closeChestPopup();
+    if(room.open) roomSetPaused(false);
+  }
+
+  /* exposto para testes automatizados do inventário/baú */
+  if(typeof window!=='undefined'){
+    window.AelvarinInv={
+      open:function(){ aelvOpenInv(); },
+      close:function(){ aelvClosePopups(); },
+      isOpen:function(){ return invState.open; },
+      chestIsOpen:function(){ return chestState.open; },
+      collectAll:function(){ collectAllChest(); },
+      collect:function(i){
+        var r=collectChestIdx(i, false);
+        if(r) afterCollect();
+        return r;
+      },
+      tapSlot:function(slot){ invTapSlot(slot); },
+      tapPack:function(i){ invTapPack(i); },
+      detail:function(){ return invDetailEl.textContent; },
+      chestDetail:function(){ return chestDetailEl.textContent; },
+      toast:function(){
+        var el=document.getElementById('roomToast');
+        return el?el.textContent:'';
+      },
+      state:function(){
+        var s=curSave(); if(!s) return null;
+        return JSON.parse(JSON.stringify({inv:s.inv, room:s.room}));
+      }
     };
   }
 
